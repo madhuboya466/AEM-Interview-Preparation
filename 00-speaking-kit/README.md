@@ -11,6 +11,7 @@ Your self-introduction: [00-introduction.md](00-introduction.md).
 | Step | File |
 |------|------|
 | 0. Learn your introduction | [00-introduction.md](00-introduction.md) |
+| 0b. HR and recruiter answers | [00-hr-discussion.md](00-hr-discussion.md) |
 | 1. Learn the one answer pattern | This page, section "The answer pattern" |
 | 2. Learn your project stories | [00-my-project-stories.md](00-my-project-stories.md) |
 | 3. Follow the daily plan | [00-daily-plan.md](00-daily-plan.md) |

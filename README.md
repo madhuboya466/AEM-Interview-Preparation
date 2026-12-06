@@ -7,6 +7,7 @@ Short spoken answers for AEM interviews. Each answer is 4–7 sentences, comes w
 | Step | File |
 |------|------|
 | 0. Learn the self-introduction | [00-introduction.md](00-speaking-kit/00-introduction.md) |
+| 0b. HR and recruiter answers | [00-hr-discussion.md](00-speaking-kit/00-hr-discussion.md) |
 | 1. Learn the answer pattern | [Speaking kit guide](00-speaking-kit/README.md) |
 | 2. Learn the project stories | [00-my-project-stories.md](00-speaking-kit/00-my-project-stories.md) |
 | 3. Follow the 21-day plan (about 4.5 hours a day) | [00-daily-plan.md](00-speaking-kit/00-daily-plan.md) |
