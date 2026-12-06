@@ -14,16 +14,9 @@ Short answers for recruiter calls and HR rounds. Say the same facts every time: 
 
 ## 1. What is your current role, and what are your responsibilities?
 
-> I work as [designation] on an enterprise multi-site AEM as a Cloud Service platform. I'm responsible for production stability and platform operations:
-> - handling incidents such as 403, 404 and 503 errors
-> - running deployments through Cloud Manager pipelines
-> - managing Dispatcher rules, SSL certificates, custom domains and IP allowlists
-> - setting up users and permissions for authors and approvers
-> - supporting content migration
->
-> After each incident, I find the root cause and add a preventive step, such as a peer review or a regular token refresh.
+> I'm currently working as a Site Reliability Engineer on AEM as a Cloud Service. My main responsibility is keeping our websites stable in production. When there's an issue, like a page not loading or users getting an access error, I find the cause, fix it, and make sure it doesn't happen again. I also handle deployments through Cloud Manager, and set up SSL certificates, domains, Dispatcher rules and user access.
 
-**Keywords:** designation · multi-site AEMaaCS · incidents · pipelines · Dispatcher, SSL, domains, allowlists · access · migration · root cause + prevention
+**Keywords:** SRE on AEMaaCS · keep sites stable · find the cause, fix, prevent · deployments · SSL, domains, Dispatcher, access
 
 ## 2. What is your notice period?
 
