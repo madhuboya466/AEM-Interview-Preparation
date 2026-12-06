@@ -1,6 +1,6 @@
 # 11 · Terraform
 
-4 modules · Day 19–20 · Long version: [08-terraform](../08-terraform/terraform-for-aem.md) · Commands: [08-terraform/commands-reference](../08-terraform/commands-reference.md)
+4 modules · Day 19–20
 
 > **[Theory] subject.** Bridge sentence:
 > "I haven't used Terraform in my project, but I did the same kind of changes manually: DNS records to Adobe's CDN, SSL certificates and IP allowlists. Terraform is how I'd make those changes repeatable and reviewed."

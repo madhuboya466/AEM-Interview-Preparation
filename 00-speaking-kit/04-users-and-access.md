@@ -1,6 +1,6 @@
 # 04 · Users, groups and access
 
-4 modules · Day 6–8 · Long version: [03-aem-administration §3](../03-aem-administration/aem-administration.md)
+4 modules · Day 6–8
 
 ---
 

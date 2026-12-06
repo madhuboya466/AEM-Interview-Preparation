@@ -1,6 +1,6 @@
 # 01 · AEM architecture and request flow
 
-4 modules · Day 1–2 · Long version: [03-aem-administration](../03-aem-administration/aem-administration.md)
+4 modules · Day 1–2
 
 ---
 

@@ -10,7 +10,7 @@ About 3 new modules a day, plus revision of old ones, plus speaking aloud.
 | Time | Block | What to do |
 |------|-------|-----------|
 | 30 min | **1. Warm-up revision** | Take yesterday's modules. Look only at the keywords. Say each answer aloud. Then check the text and note what you missed. |
-| 45 min | **2. Understand new modules** | Read "In simple words" and "The flow". If something is unclear, open the long module (01–08) for that topic only. |
+| 45 min | **2. Understand new modules** | Read "In simple words" and "The flow". |
 | 60 min | **3. Memorize** | For each new "Say this": read it aloud 3 times → cover it → write the keywords on paper → say it from the keywords → check. Repeat until you can say it twice without looking. |
 | 60 min | **4. Speaking practice** | Record yourself on your phone answering the "Same answer, different questions" list. Listen once. Fix **one** thing (a missing step, a weak start, speaking too fast). Record again. |
 | 30 min | **5. Spaced revision** | Say the modules from 3 days ago and 7 days ago (see the rule below). |

@@ -1,6 +1,6 @@
 # 06 · DevOps and deployment
 
-5 modules · Day 10–11 · Long version: [02-devops-deployment](../02-devops-deployment/devops-deployment.md)
+5 modules · Day 10–11
 
 ---
 

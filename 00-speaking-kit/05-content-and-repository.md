@@ -1,6 +1,6 @@
 # 05 · Publishing, workflows, repository and migration
 
-4 modules · Day 8–9 · Long version: [03-aem-administration §4–5](../03-aem-administration/aem-administration.md)
+4 modules · Day 8–9
 
 ---
 

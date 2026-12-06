@@ -1,6 +1,6 @@
 # 03 · Production troubleshooting
 
-6 modules · Day 4–6 · Long version: [01-production-support](../01-production-support/production-support.md)
+6 modules · Day 4–6
 
 ---
 

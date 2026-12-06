@@ -1,6 +1,6 @@
 # 07 · AEM internals: Sling, OSGi, JCR, HTL
 
-6 modules · Day 11–13 · Long version: [04-aem-internals](../04-aem-internals/java-sling-osgi-jcr.md)
+6 modules · Day 11–13
 
 One picture to keep in mind:
 ```

@@ -1,6 +1,6 @@
 # 10 · Kubernetes
 
-5 modules · Day 18–19 · Long version: [07-kubernetes](../07-kubernetes/kubernetes-for-aem.md) · Commands: [07-kubernetes/commands-reference](../07-kubernetes/commands-reference.md)
+5 modules · Day 18–19
 
 > **[Theory] subject.** Bridge sentence:
 > "AEM as a Cloud Service runs on Kubernetes, but Adobe operates it. I've worked with its effects, like rolling deployments, immutable code and environment variables, and I've studied how Kubernetes works underneath."

@@ -1,9 +1,9 @@
 # 08 · Java and JVM troubleshooting
 
-5 modules · Day 15–16 · Long version: [05-java-jvm-performance](../05-java-jvm-performance/jvm-troubleshooting.md)
+5 modules · Day 15–16
 
 > **This whole subject is [Theory] for you.** Use the bridge sentence:
-> "I haven't analysed heap or thread dumps in my project, because on AEM as a Cloud Service Adobe collects them, but I understand the process and I've practised it on a local AEM." (Only say the last part after you do the lab in the long module.)
+> "I haven't analysed heap or thread dumps in my project, because on AEM as a Cloud Service Adobe collects them, but I understand the process."
 
 ---
 

@@ -1,6 +1,6 @@
 # 02 · Dispatcher and CDN
 
-5 modules · Day 2–4 · Long version: [01-production-support §6](../01-production-support/production-support.md)
+5 modules · Day 2–4
 
 ---
 

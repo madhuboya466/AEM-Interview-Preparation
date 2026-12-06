@@ -1,6 +1,6 @@
 # 09 · Support process and customer handling
 
-5 modules · Day 16–17 · Long version: [06-adobe-tse-support](../06-adobe-tse-support/support-and-sla.md)
+5 modules · Day 16–17
 
 > Your angle: you handled production incidents from the **customer side** of an AEM as a Cloud Service platform **[Hands-on]**. Adobe's internal tools and exact SLA numbers are **[Theory]**: describe the process, not tool names.
 

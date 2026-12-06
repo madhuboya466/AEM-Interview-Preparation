@@ -1,6 +1,5 @@
 # Speaking Kit: short answers you can remember and say
 
-The long modules (01–08) are for **understanding**. This kit is for **speaking**.
 Every topic is cut into small modules. Each module gives you one short answer (4–7 sentences) that you memorize once and use for many different questions.
 
 Your introduction is not included here. Keep using your own.
