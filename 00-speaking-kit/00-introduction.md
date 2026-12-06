@@ -14,4 +14,14 @@ About 45 seconds. Say it calmly, one sentence at a time.
 
 **Keywords:** 5 years SRE + AEM · keep sites running · find why, fix it · Cloud Manager, Dispatcher, CDN, SSL, domains, access · started as developer · grow in reliability
 
+---
+
+## When a recruiter calls ("Are you looking for a change?")
+
+> Hi, yes. I'm currently looking for a job change, primarily in AEM development and Site Reliability Engineering. I have nearly five years of experience working across AEM development, AEM infrastructure, and site reliability. I'm currently exploring opportunities in similar roles where I can utilize my experience and grow further.
+
+**Keywords:** yes, looking · AEM development + SRE · nearly 5 years · development, infrastructure, reliability · similar roles, grow further
+
+---
+
 **If they ask "Tell me more"**, go to a project story: [00-my-project-stories.md](00-my-project-stories.md).
