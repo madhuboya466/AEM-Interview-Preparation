@@ -6,7 +6,7 @@ Short answers to learn and say as they are. Use the same facts every time.
 
 ## When a recruiter calls
 
-> Hi, yes. I'm currently looking for a job change, primarily in AEM development and Site Reliability Engineering. I have nearly five years of experience working across AEM development, AEM infrastructure, and site reliability. I'm currently exploring opportunities in similar roles where I can utilize my experience and grow further.
+> Hi, yes. I'm currently looking for a job change, primarily in AEM Administrator and Production Support Engineer and Site Reliability Engineering. I have nearly five years of experience working across AEM development, AEM infrastructure, and site reliability. I'm currently exploring opportunities in similar roles where I can utilize my experience and grow further.
 
 **Keywords:** yes, looking · AEM development + SRE · nearly 5 years · similar roles, grow further
 
