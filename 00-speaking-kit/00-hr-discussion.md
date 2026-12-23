@@ -8,15 +8,11 @@ Short answers to learn and say as they are. Use the same facts every time.
 
 > Hi, yes. I'm currently looking for a job change, primarily in AEM Administrator and Production Support Engineer. I have nearly five years of experience working on Adobe Experience manager and site reliability. I'm currently exploring opportunities in similar roles where I can utilize my experience and grow further.
 
-**Keywords:** yes, looking · AEM development + SRE · nearly 5 years · similar roles, grow further
-
 ---
 
 ## 1. What is your current role, and what are your responsibilities?
 
 > I'm currently working as a Site Reliability Engineer on AEM as a Cloud Service. My main responsibility is keeping our websites stable in production. When there's an issue, like a page not loading or users getting an access error, I find the cause, fix it, and make sure it doesn't happen again. I also handle deployments through Cloud Manager, and set up SSL certificates, domains, Dispatcher rules and user access.
-
-**Keywords:** SRE on AEMaaCS · keep sites stable · find the cause, fix, prevent · deployments · SSL, domains, Dispatcher, access
 
 ## 2. What is your notice period?
 

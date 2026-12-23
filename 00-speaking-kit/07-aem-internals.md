@@ -1,175 +1,97 @@
 # 07 · AEM internals: Sling, OSGi, JCR, HTL
 
-6 modules · Day 11–13
+## Sling request processing
 
-One picture to keep in mind:
-```
-URL → Sling (find resource, pick script) → HTL → Sling Model → OSGi services → JCR
-```
+**1. What is Sling?**
+> Sling is the web framework in AEM, and it's resource-based. It turns a URL into a content node, then uses that node's resource type to choose the script that renders it.
 
----
+**2. How does AEM resolve a URL?**
+> Sling splits the URL into the resource path, selectors, extension and suffix. It finds the content node at that path, then reads its `sling:resourceType` to decide which script renders it. It looks in `/apps` first, then `/libs`, and uses the selectors and extension to pick the most specific script. If none is found, it follows the resource super type. The HTL script renders the content and returns the response.
 
-## M1 · How Sling processes a request
+**3. What is a selector?**
+> The part of the URL between the path and the extension, like `.teaser`. It's used to choose a different rendering of the same content.
 
-**In simple words**
-Sling turns a URL into a content node, then uses that node's type to choose the script that renders it.
+**4. What is resourceSuperType for?**
+> It lets a component inherit from another one. If Sling can't find a script for the component, it uses the super type's script.
 
-**The flow, step by step**
-1. A URL arrives, e.g. `/content/site/en/home.teaser.html`.
-2. Sling **splits** it: path `/content/site/en/home`, selector `teaser`, extension `html`.
-3. **Resource resolution**: finds the node at that path.
-4. Reads the node's **`sling:resourceType`**.
-5. **Script resolution**: finds the matching script under `/apps` (then `/libs`), using selectors and extension; if none, follows `sling:resourceSuperType`.
-6. The script (HTL) **renders**, including child components.
-7. The **response** is returned.
+**5. Why would an existing page return 404?**
+> Sling can't find or read the resource: it isn't published, the user has no read permission, or the path is wrong.
 
-**Diagram script**
-> "Sling takes the URL and splits it into path, selectors and extension. It finds the content node at that path, reads its resource type, and uses that to choose the script. The script renders the page, including each component, and returns the HTML."
+**6. Give an example where Sling resolution mattered.**
+> On preview, links without `.html` didn't open the right page, because Sling uses the extension to pick the HTML rendering. I added a Dispatcher rule to append `.html`.
 
-**Say this**
-> Sling is the web framework in AEM, and it is resource-based. When a request comes in, Sling splits the URL into the resource path, selectors, extension and suffix. It finds the content node at that path, then reads its `sling:resourceType` to decide which script renders it. It looks in `/apps` first, then `/libs`, and uses the selectors and extension to pick the most specific script; if none is found, it follows the resource super type. The HTL script renders the content and returns the response.
+## Sling Models
 
-**My example** [Hands-on] (Story 7)
-> "On preview, links without `.html` didn't open the right page, because Sling uses the extension to pick the HTML rendering. I added a Dispatcher rule to append `.html`."
+**7. What is a Sling Model?**
+> A Sling Model is a Java class that maps content to an object the HTL script can use. It's annotated with `@Model` and adapts from a request or a resource. Annotations inject values: `@ValueMapValue` for dialog properties, `@ChildResource` for child nodes, and `@OSGiService` for services. A `@PostConstruct` method runs after injection for extra logic.
 
-**Keywords:** URL split (path, selector, extension, suffix) · resolve resource · resourceType · script: /apps then /libs · superType · render
+**8. How does a component get its data?**
+> The dialog saves properties on the node, the Sling Model reads them, and HTL displays them.
 
-**Same answer, different questions**
-| They ask | Start with |
-|----------|-----------|
-| What is Sling? | Sentences 1, 3 |
-| How does AEM resolve a URL? | All |
-| What is a selector? | "Part of the URL between the path and extension, like `.teaser`, used to choose a different rendering." |
-| Why is an existing page 404? | "Sling can't find or read the resource: not published, no read permission, or wrong path." |
+**9. How do you extend a Core Component?**
+> With a proxy component and the delegation pattern. My model uses `@Via(ResourceSuperType)` and overrides only what I need.
 
-**Practice:** Explain request processing with an example URL · What is resourceSuperType for?
+**10. A component renders nothing. Why?**
+> If a required injection fails, the model isn't created and the component shows nothing. I check the logs, and use optional injection where values may be missing.
 
----
+**11. Have you worked on components?**
+> Yes. I fixed the List component's "Display as Teaser" option by updating the teaser delegate property, and upgraded the List from version 3 to version 4.
 
-## M2 · Sling Models
+## Servlets and filters
 
-**In simple words**
-A Sling Model is a Java class that gives data to the HTL script.
+**12. What is a Sling servlet?**
+> A servlet handles a request directly in Java, for example to return JSON. It can be registered by resource type, with selectors and extensions, or by a fixed path.
 
-**Say this**
-> A Sling Model is a Java class that maps content to an object the HTL script can use. It is annotated with `@Model` and adapts from a request or a resource. Annotations inject values: `@ValueMapValue` for properties from the dialog, `@ChildResource` for child nodes, and `@OSGiService` for services. A `@PostConstruct` method runs after injection for extra logic. If a required injection fails, the model is not created and the component shows nothing, so I check the logs and use optional injection where values may be missing.
+**13. Resource type or path servlet: which is better?**
+> Resource type, because it respects content permissions and works better with caching. Path-based servlets must also be allowed in the configuration and the Dispatcher.
 
-**My example** [Hands-on] (Story 12)
-> "I fixed the List component's 'Display as Teaser' option by updating the teaser delegate property and upgrading the List from version 3 to version 4. Core Components use Sling Models, and we can extend them with the delegation pattern."
+**14. What is a Sling filter?**
+> A filter runs code before or after requests, for example to add security headers. Its scope can be request or component level.
 
-**Keywords:** Java class for HTL · `@Model` adapt request/resource · `@ValueMapValue` · `@ChildResource` · `@OSGiService` · `@PostConstruct` · failed injection = empty component
+**15. A servlet returns 404. What do you check?**
+> That its component is active, and that the Dispatcher allows the URL.
 
-**Same answer, different questions**
-| They ask | Start with |
-|----------|-----------|
-| What is a Sling Model? | All |
-| How does a component get its data? | "The dialog saves properties on the node, the Sling Model reads them, HTL displays them." |
-| How do you extend a Core Component? | "Proxy component plus the delegation pattern: my model uses `@Via(ResourceSuperType)` and overrides only what I need." |
-| A component renders nothing. | Last sentence |
+## OSGi
 
-**Practice:** Name four Sling Model annotations · Why might a model return null?
+**16. What is OSGi?**
+> OSGi is the module system inside AEM, running on Apache Felix. Code is deployed as bundles, which are JAR files that declare which packages they import and export. Components are classes managed by OSGi; they provide services and use other services through references.
 
----
+**17. What are run modes?**
+> Run modes let us give different configuration per environment and tier, for example `config.author.prod`. In the cloud we also use environment variables and secrets for environment-specific values.
 
-## M3 · Servlets and filters
+**18. How do you manage configuration per environment in the cloud?**
+> Run-mode folders plus Cloud Manager environment variables, using `$[env:NAME]` and `$[secret:NAME]` in the configuration.
 
-**In simple words**
-A servlet handles special requests (like JSON). A filter runs code before or after requests.
+**19. A bundle or component is not active. Why?**
+> A bundle stuck in "installed" has a missing dependency. A component that's "unsatisfied" is missing a required service or configuration.
 
-**Say this**
-> A Sling servlet handles a request directly in Java, for example to return JSON. It can be registered by resource type, with selectors and extensions, or by a fixed path. Resource-type registration is preferred, because it respects content permissions and works better with caching; path-based servlets must be allowed in the configuration and the Dispatcher. A Sling filter runs before or after requests, for example to add security headers, and its scope can be request or component level. If a servlet doesn't respond, I check that its component is active and that the Dispatcher allows the URL.
+**20. Give an example of an OSGi configuration issue.**
+> Form emails stopped because the mail service's SMTP token expired after 90 days of inactivity. I got a new token from the service account, updated the configuration, and we agreed on a monthly refresh. A better long-term setup is to keep that value as a Cloud Manager secret.
 
-**My example** [Theory]
-> "In my platform role I check servlet and filter issues from the outside: whether the URL is allowed in the Dispatcher and whether the bundle is active."
+## JCR, Oak and queries
 
-**Keywords:** servlet = Java handles request · by resource type (preferred) or path · filter = before/after · scopes · active + Dispatcher allowed
+**21. What is the JCR?**
+> The JCR is AEM's content repository: a tree of nodes with properties, and Apache Oak is the implementation. Each node has a type, like `cq:Page` or `dam:Asset`, and names can use namespaces that must be registered first. Binary files like images are stored in a separate blob store.
 
-**Same answer, different questions**
-| They ask | Start with |
-|----------|-----------|
-| Resource type vs path servlet? | Sentence 3 |
-| What is a Sling filter? | Sentence 4 |
-| My servlet returns 404. | Last sentence |
+**22. A search is slow. Why?**
+> Queries need an Oak index. Without one, Oak traverses the repository, which is slow and shows a traversal warning in the logs.
 
-**Practice:** Why prefer resource-type servlets? · Give a use for a filter.
+**23. How do you add an index in the cloud?**
+> Custom indexes are deployed through the Cloud Manager pipeline, like code.
 
----
+**24. Give an example of a JCR issue.**
+> During migration we had namespace errors, because a custom namespace must be registered before content uses it. I registered it with Repoinit.
 
-## M4 · OSGi
+## Components and HTL
 
-**In simple words**
-OSGi is the module system. Code is deployed as bundles, which offer services and read configurations.
+**25. What is an AEM component?**
+> A reusable building block with an HTL script, a dialog for authors, and usually a Sling Model. Editable templates and policies control which components authors can use on a page.
 
-**Say this**
-> OSGi is the module system inside AEM, running on Apache Felix. Code is deployed as bundles, which are JAR files that declare which packages they import and export. Components are classes managed by OSGi; they can provide services and use other services through references. Configuration is supplied per run mode, for example `config.author.prod`, and in the cloud we use environment variables and secrets for environment-specific values. A bundle stuck in "installed" has a missing dependency, and a component that is "unsatisfied" is missing a required service or configuration.
+**26. How does a component render?**
+> Each component is included as a separate sub-request, and Sling finds its script by resource type. HTL loads the Sling Model with `data-sly-use`, and the model reads the properties the author saved in the dialog. HTL then outputs the HTML.
 
-**My example** [Hands-on] (Story 5)
-> "The email issue was an OSGi configuration: the mail service's token expired. I updated the configuration with a new token. A better long-term setup is to keep such a value as a Cloud Manager secret variable."
+**27. What is HTL?**
+> AEM's HTML template language. It's secure by default, because it escapes output automatically to prevent XSS.
 
-**Keywords:** module system (Felix) · bundles import/export · components + services + references · config per run mode · env vars + secrets · installed = missing dependency · unsatisfied = missing service/config
-
-**Same answer, different questions**
-| They ask | Start with |
-|----------|-----------|
-| What is OSGi? | All |
-| What are run modes? | Sentence 4 |
-| A bundle is not active. | Sentence 5 |
-| How do you manage config per environment in the cloud? | "Run-mode folders plus Cloud Manager environment variables, using `$[env:NAME]` and `$[secret:NAME]`." |
-
-**Practice:** Explain bundle vs component vs service · Why might a component be unsatisfied?
-
----
-
-## M5 · JCR, Oak and queries
-
-**In simple words**
-JCR is the content database: a tree of nodes. Oak is the implementation. Queries need indexes to be fast.
-
-**Say this**
-> The JCR is AEM's content repository: a tree of nodes with properties, and Apache Oak is the implementation. Each node has a type, like `cq:Page` or `dam:Asset`, and names can use namespaces that must be registered first. Binary files like images are stored in a separate blob store. Queries are written in JCR-SQL2 or QueryBuilder, and they need an Oak index; without one, Oak traverses the repository, which is slow and shows a warning in the logs. In the cloud, custom indexes are deployed through the pipeline.
-
-**My example** [Hands-on] (Story 6)
-> "The migration namespace errors were a JCR rule: a custom namespace must be registered before content uses it. I registered it with Repoinit."
-
-**Keywords:** tree of nodes + properties · Oak · node types · namespaces registered · blob store · queries need indexes · traversal warning · index via pipeline
-
-**Same answer, different questions**
-| They ask | Start with |
-|----------|-----------|
-| What is JCR? | Sentences 1–3 |
-| A search is slow. | Sentence 4 |
-| How do you add an index in the cloud? | Sentence 5 |
-
-**Practice:** What is traversal and why is it bad? · Where are binaries stored?
-
----
-
-## M6 · Components and HTL
-
-**In simple words**
-A component is a folder with an HTL script, a dialog and a model. Pages are built from components.
-
-**The flow, step by step** (rendering a component)
-1. The page script includes each child component.
-2. Sling resolves the component's **resource type** → its HTL script.
-3. HTL uses **`data-sly-use`** to load the **Sling Model**.
-4. The model reads **properties** saved by the **dialog**.
-5. HTL outputs the HTML (with automatic XSS escaping).
-
-**Say this**
-> A component is a reusable building block with an HTL script, a dialog for authors, and usually a Sling Model. When a page renders, each component is included as a separate sub-request, and Sling finds its script by resource type. HTL loads the Sling Model with `data-sly-use`, and the model reads the properties the author saved in the dialog. HTL then outputs the HTML and escapes it automatically to prevent XSS. Editable templates and policies control which components authors can use on a page.
-
-**My example** [Hands-on] (Story 4, Story 12)
-> "Because every component is a sub-request, a page with too many nested containers becomes slow; that caused a 503 in my project. I also upgraded the List component from v3 to v4 and fixed its teaser setting."
-
-**Keywords:** script + dialog + model · each component = sub-request · resourceType → HTL · `data-sly-use` model · dialog properties · XSS escaping · templates + policies
-
-**Same answer, different questions**
-| They ask | Start with |
-|----------|-----------|
-| What is an AEM component? | Sentence 1 |
-| How does a component render? | The flow |
-| Why can too many components slow a page? | Sentence 2 + Story 4 |
-| What is HTL? | "AEM's HTML template language; it is secure by default because it escapes output." |
-
-**Practice:** Explain the parts of a component · How do dialogs and models connect?
+**28. Why can too many components slow a page?**
+> Every component is a sub-request, so a page with too many nested containers becomes slow to render. In my project, that caused a 503, and re-authoring the page with fewer containers fixed it.

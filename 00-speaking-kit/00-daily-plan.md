@@ -1,7 +1,6 @@
 # Daily plan: 21 days, about 4.5 hours a day
 
-The goal of each day is not to read more. It is to **say** a few answers well.
-About 3 new modules a day, plus revision of old ones, plus speaking aloud.
+About 12–15 new questions a day, plus revision, plus speaking aloud.
 
 ---
 
@@ -9,64 +8,49 @@ About 3 new modules a day, plus revision of old ones, plus speaking aloud.
 
 | Time | Block | What to do |
 |------|-------|-----------|
-| 30 min | **1. Warm-up revision** | Take yesterday's modules. Look only at the keywords. Say each answer aloud. Then check the text and note what you missed. |
-| 45 min | **2. Understand new modules** | Read "In simple words" and "The flow". |
-| 60 min | **3. Memorize** | For each new "Say this": read it aloud 3 times → cover it → write the keywords on paper → say it from the keywords → check. Repeat until you can say it twice without looking. |
-| 60 min | **4. Speaking practice** | Record yourself on your phone answering the "Same answer, different questions" list. Listen once. Fix **one** thing (a missing step, a weak start, speaking too fast). Record again. |
-| 30 min | **5. Spaced revision** | Say the modules from 3 days ago and 7 days ago (see the rule below). |
-| 15–30 min | **6. Story + mini mock** | Say one project story from [00-my-project-stories.md](00-my-project-stories.md). Then answer one random practice question from any finished module. |
+| 30 min | **1. Warm-up revision** | Read yesterday's questions only. Answer each one aloud, then check the answer. |
+| 90 min | **2. Learn new questions** | For each new question: read the answer aloud 3 times, cover it, say it, check. Repeat until you can say it twice without looking. |
+| 60 min | **3. Speaking practice** | Record yourself answering today's questions on your phone. Listen once, fix one thing, record again. |
+| 30 min | **4. Spaced revision** | Answer the questions from 3 days ago and 7 days ago. |
+| 15–30 min | **5. Mini mock** | Ask yourself 5 random questions from any finished file. |
 
-**Spaced revision rule**: say each module again on **day +1, day +3 and day +7** after you learn it. That is how it moves into long-term memory.
+**Revision rule:** answer each question again 1 day, 3 days and 7 days after you learn it.
 
 ---
 
 ## The 21 days
 
-| Day | New modules | Notes |
-|-----|-------------|-------|
-| 1 | Answer pattern (kit README) · Stories 1–3 · 01-M1, 01-M2 | Learn the 5-slot pattern first |
-| 2 | 01-M3, 01-M4 · 02-M1 | |
-| 3 | 02-M2, 02-M3, 02-M4 | Draw the Dispatcher flow from memory |
-| 4 | 02-M5 · 03-M1, 03-M2 | Stories 4–5 |
-| 5 | 03-M3, 03-M4, 03-M5 | |
-| 6 | 03-M6 · 04-M1, 04-M2 | Stories 6–7 |
-| 7 | **Revision and mock 1** | Subjects 01–03: answer 10 practice questions aloud, recorded |
-| 8 | 04-M3, 04-M4 · 05-M1 | |
-| 9 | 05-M2, 05-M3, 05-M4 | Stories 8–9 |
-| 10 | 06-M1, 06-M2, 06-M3 | |
-| 11 | 06-M4, 06-M5 · 07-M1 | Stories 10–11 |
-| 12 | 07-M2, 07-M3, 07-M4 | |
-| 13 | 07-M5, 07-M6 · catch-up | |
-| 14 | **Revision and mock 2** | Subjects 04–07, plus all stories |
-| 15 | 08-M1, 08-M2, 08-M3 | Theory subject: practise the honest bridge sentence |
-| 16 | 08-M4, 08-M5 · 09-M1 | |
-| 17 | 09-M2, 09-M3, 09-M4, 09-M5 | Short modules |
-| 18 | 10-M1, 10-M2, 10-M3 | |
-| 19 | 10-M4, 10-M5 · 11-M1 | |
-| 20 | 11-M2, 11-M3, 11-M4 | |
-| 21 | **Full mock** | 20 random practice questions, 2 minutes each; make a "weak list" and repeat those for the next days |
+| Day | New questions |
+|-----|---------------|
+| 1 | [Introduction](00-introduction.md) · [HR discussion](00-hr-discussion.md) · [Stories](00-my-project-stories.md) 1–8 |
+| 2 | Stories 9–15 · [01](01-aem-architecture.md) Q1–9 |
+| 3 | 01 Q10–18 · [02](02-dispatcher-and-cdn.md) Q1–9 |
+| 4 | 02 Q10–23 |
+| 5 | [03](03-production-troubleshooting.md) Q1–12 |
+| 6 | 03 Q13–25 |
+| 7 | **Mock 1:** 15 random questions from 01–03 and the stories, recorded |
+| 8 | [04](04-users-and-access.md) Q1–17 |
+| 9 | [05](05-content-and-repository.md) Q1–17 |
+| 10 | [06](06-devops-and-deployment.md) Q1–12 |
+| 11 | 06 Q13–22 · [07](07-aem-internals.md) Q1–6 |
+| 12 | 07 Q7–20 |
+| 13 | 07 Q21–28 · catch-up |
+| 14 | **Mock 2:** 15 random questions from 04–07 and the stories, recorded |
+| 15 | [08](08-jvm-troubleshooting.md) Q1–13 |
+| 16 | 08 Q14–20 · [09](09-support-process.md) Q1–7 |
+| 17 | 09 Q8–18 |
+| 18 | [10](10-kubernetes.md) Q1–13 |
+| 19 | 10 Q14–22 · [11](11-terraform.md) Q1–6 |
+| 20 | 11 Q7–18 |
+| 21 | **Full mock:** 20 random questions, 2 minutes each. Make a weak list and repeat it every day. |
 
-After day 21: every day, 45 minutes of the weak list + 10 random modules aloud.
-
----
-
-## Speaking techniques that work
-
-- **Keywords first.** Before speaking, say the keyword chain silently. Then turn each keyword into one sentence.
-- **60-second answers.** Most answers should fit in 60–90 seconds. Use a timer.
-- **Draw while speaking.** For flow modules, draw the boxes on paper while you say the diagram script. Interviewers like it, and it guides your memory.
-- **Explain to a friend.** Once a week, explain three modules to someone non-technical. If they understand, your English is simple enough.
-- **Record and compare.** Keep your day-1 and day-21 recordings. You will hear the progress.
-- **Don't memorize word for word.** Memorize the order and the keywords. Small changes in wording are fine and sound more natural.
+After day 21: every day, 45 minutes on the weak list plus 15 random questions aloud.
 
 ---
 
-## Tracking sheet (copy into a notebook)
+## Tips
 
-| Module | Learned (date) | +1 day | +3 days | +7 days | Confidence 1–5 |
-|--------|---------------|--------|---------|---------|----------------|
-| 01-M1 | | | | | |
-| 01-M2 | | | | | |
-| … | | | | | |
-
-Any module still at 1–2 confidence after +7 days goes to the weak list.
+- Most answers should take 30–90 seconds. Use a timer.
+- Don't memorize word for word. Learn the order of the ideas; small changes in wording sound more natural.
+- If you forget the next sentence, pause and continue. Don't restart the answer.
+- Keep your day 1 and day 21 recordings to hear your progress.
