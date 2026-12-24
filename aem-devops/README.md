@@ -1,4 +1,4 @@
-# Speaking Kit: interview questions and answers
+# AEM DevOps: interview questions and answers
 
 Every file is a list of interview questions with short answers to learn and say.
 
