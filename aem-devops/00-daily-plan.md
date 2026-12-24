@@ -1,4 +1,4 @@
-# Daily plan: 21 days, about 4.5 hours a day
+# Daily plan: 23 days, about 4.5 hours a day
 
 About 12–15 new questions a day, plus revision, plus speaking aloud.
 
@@ -18,7 +18,7 @@ About 12–15 new questions a day, plus revision, plus speaking aloud.
 
 ---
 
-## The 21 days
+## The 23 days
 
 | Day | New questions |
 |-----|---------------|
@@ -42,9 +42,11 @@ About 12–15 new questions a day, plus revision, plus speaking aloud.
 | 18 | [10](10-kubernetes.md) Q1–13 |
 | 19 | 10 Q14–22 · [11](11-terraform.md) Q1–6 |
 | 20 | 11 Q7–18 |
-| 21 | **Full mock:** 20 random questions, 2 minutes each. Make a weak list and repeat it every day. |
+| 21 | [12](12-linux.md) Q1–14 |
+| 22 | 12 Q15–30 |
+| 23 | **Full mock:** 20 random questions, 2 minutes each. Make a weak list and repeat it every day. |
 
-After day 21: every day, 45 minutes on the weak list plus 15 random questions aloud.
+After day 23: every day, 45 minutes on the weak list plus 15 random questions aloud.
 
 ---
 
@@ -53,4 +55,4 @@ After day 21: every day, 45 minutes on the weak list plus 15 random questions al
 - Most answers should take 30–90 seconds. Use a timer.
 - Don't memorize word for word. Learn the order of the ideas; small changes in wording sound more natural.
 - If you forget the next sentence, pause and continue. Don't restart the answer.
-- Keep your day 1 and day 21 recordings to hear your progress.
+- Keep your day 1 and day 23 recordings to hear your progress.

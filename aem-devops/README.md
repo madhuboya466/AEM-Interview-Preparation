@@ -7,7 +7,7 @@ Every file is a list of interview questions with short answers to learn and say.
 | 1 | [Self-introduction](00-introduction.md) | – |
 | 2 | [HR discussion](00-hr-discussion.md) | – |
 | 3 | [Project stories](00-my-project-stories.md) | 15 |
-| 4 | [Daily plan (21 days)](00-daily-plan.md) | – |
+| 4 | [Daily plan (23 days)](00-daily-plan.md) | – |
 
 | # | Subject | Questions |
 |---|---------|-----------|
@@ -22,5 +22,6 @@ Every file is a list of interview questions with short answers to learn and say.
 | 09 | [Support process and customer handling](09-support-process.md) | 18 |
 | 10 | [Kubernetes](10-kubernetes.md) | 22 |
 | 11 | [Terraform](11-terraform.md) | 18 |
+| 12 | [Linux](12-linux.md) | 30 |
 
 This repository is public, so the project is described as "an enterprise multi-site AEM platform on AEM as a Cloud Service". In the interview, use your real project and employer name.
